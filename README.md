@@ -1,5 +1,7 @@
 # 🛡️ TrustGate AI
 > **Real-Time Hallucination Detection & Factual Grounding Layer for Production LLMs**
+🌐 **Live Demo App:** [https://my-trustgate-ai.onrender.com](https://my-trustgate-ai.onrender.com)
+
 
 ---
 
