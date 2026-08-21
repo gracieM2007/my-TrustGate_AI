@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrustGate AI | Real-Time Hallucination Detection & Factual Grounding Layer</title>
+  <meta name="description"
+    content="Production LLM Middleware for Real-Time Hallucination Detection, Factual Grounding, and Source Provenance.">
+
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="main-header">
+      <div class="brand">
+        <div class="logo-icon">🛡️</div>
+        <div class="brand-text">
+          <h1>TrustGate <span class="accent-text">AI</span></h1>
+          <p class="subtitle">Real-Time Hallucination Detection & Factual Grounding Layer for Production LLMs</p>
+        </div>
+      </div>
+      <div class="header-right">
+
+        <div class="header-status">
+          <span class="pulse-dot"></span>
+          <span class="status-text">GROUNDING LAYER ACTIVE</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Architecture Pipeline Banner -->
+    <div class="pipeline-container">
+      <div class="pipeline-header">
+        <span>⚡ VERIFICATION PIPELINE ARCHITECTURE</span>
+        <span id="pipelineStatusText" class="pipeline-status">IDLE</span>
+      </div>
+      <div class="pipeline-steps">
+        <div class="pipeline-step active" id="pipeStep1">
+          <span class="step-badge">1</span>
+          <span class="step-label">Question</span>
+        </div>
+        <div class="pipeline-arrow">➔</div>
+        <div class="pipeline-step" id="pipeStep2">
+          <span class="step-badge">2</span>
+          <span class="step-label">LLM Answer</span>
+        </div>
+        <div class="pipeline-arrow">➔</div>
+        <div class="pipeline-step" id="pipeStep3">
+          <span class="step-badge">3</span>
+          <span class="step-label">Atomic Extraction</span>
+        </div>
+        <div class="pipeline-arrow">➔</div>
+        <div class="pipeline-step" id="pipeStep4">
+          <span class="step-badge">4</span>
+          <span class="step-label">Evidence Search</span>
+        </div>
+        <div class="pipeline-arrow">➔</div>
+        <div class="pipeline-step" id="pipeStep5">
+          <span class="step-badge">5</span>
+          <span class="step-label">Context Analysis</span>
+        </div>
+        <div class="pipeline-arrow">➔</div>
+        <div class="pipeline-step" id="pipeStep6">
+          <span class="step-badge">6</span>
+          <span class="step-label">Semantic Check</span>
+        </div>
+        <div class="pipeline-arrow">➔</div>
+        <div class="pipeline-step" id="pipeStep7">
+          <span class="step-badge">7</span>
+          <span class="step-label">Trust Score</span>
+        </div>
+        <div class="pipeline-arrow">➔</div>
+        <div class="pipeline-step highlight" id="pipeStep8">
+          <span class="step-badge">8</span>
+          <span class="step-label">Final Verdict</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <main class="dashboard-grid">
+      <!-- Left Column: Input & Controls -->
+      <section class="panel input-panel">
+        <div class="panel-header">
+          <h2><span class="icon">💬</span> Query & Verification Input</h2>
+          <span class="badge badge-info">Production LLM Middleware</span>
+        </div>
+
+        <div class="input-group">
+          <label for="questionInput">Enter question or assertion about a Maruti Suzuki model:</label>
+          <textarea id="questionInput"
+            placeholder="e.g. What is the recommended fuel type and fuel tank capacity for Maruti Suzuki Swift?"
+            rows="4"></textarea>
+        </div>
+
+        <div class="action-buttons">
+          <button id="verifyBtn" class="btn btn-primary">
+            <span class="btn-icon">🛡️</span> VERIFY CLAIM
+          </button>
+        </div>
+
+        <div class="divider">
+          <span>OR SELECT HACKATHON DEMO SCENARIO</span>
+        </div>
+
+        <div class="demo-buttons">
+          <button id="demoSupportedBtn" class="btn btn-demo btn-supported">
+            <div class="demo-btn-content">
+              <div class="demo-title">🟢 DEMO 1: SUPPORTED</div>
+              <div class="demo-desc">"What fuel type & tank capacity does Maruti Swift use?" <span
+                  class="tag-expected">✓ Expected: Grounded</span></div>
+            </div>
+          </button>
+
+          <button id="demoHallucinatedBtn" class="btn btn-demo btn-hallucinated">
+            <div class="demo-btn-content">
+              <div class="demo-title">🔴 DEMO 2: HALLUCINATED</div>
+              <div class="demo-desc">"Swift runs on Diesel engine with 60 Litre fuel tank" <span
+                  class="tag-expected err">✕ Expected: Hallucinated</span></div>
+            </div>
+          </button>
+
+          <button id="demoUnsupportedBtn" class="btn btn-demo btn-unsupported">
+            <div class="demo-btn-content">
+              <div class="demo-title">🟡 DEMO 3: UNSUPPORTED</div>
+              <div class="demo-desc">"Does Maruti Swift feature panoramic sunroof & V8 engine?" <span
+                  class="tag-expected warn">⚠ Expected: No Evidence</span></div>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Column: Trusted Knowledge Base Info & Monitoring -->
+      <section class="panel kb-panel">
+        <div class="panel-header">
+          <h2><span class="icon">📊</span> Trusted Knowledge Base</h2>
+          <span class="badge badge-success">Official PDF Manuals</span>
+        </div>
+
+        <div class="kb-stats-grid">
+          <div class="stat-card">
+            <span class="stat-value" id="kbModelsCount">7</span>
+            <span class="stat-label">Car Models</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="kbRowsCount">837</span>
+            <span class="stat-label">PDF Spec Rows</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="kbSourceCount">7</span>
+            <span class="stat-label">Manual PDFs</span>
+          </div>
+        </div>
+
+        <div class="models-list-box">
+          <label>Indexed Models:</label>
+          <div class="models-tags" id="modelsTags">
+            <span class="tag">Brezza</span>
+            <span class="tag">Celerio</span>
+            <span class="tag">Dzire</span>
+            <span class="tag">Eeco</span>
+            <span class="tag">Ertiga</span>
+            <span class="tag">Swift</span>
+            <span class="tag">Wagonr</span>
+          </div>
+        </div>
+
+        <!-- Real Analytics Area -->
+        <div class="analytics-box">
+          <div class="analytics-header">
+            <span>REAL-TIME ANALYTICS</span>
+            <span class="pulse-dot-small"></span>
+          </div>
+          <div class="analytics-grid">
+            <div class="analytics-item">
+              <span class="an-label">Claims Verified</span>
+              <span id="statClaimsCount" class="an-val">24</span>
+            </div>
+            <div class="analytics-item">
+              <span class="an-label">Grounded Rate</span>
+              <span id="statGroundedRate" class="an-val success">95.8%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="source-info">
+          <p><strong>Source Authority:</strong> Official Maruti Suzuki Owner Manual PDFs (Brezza, Celerio, Dzire, Eeco,
+            Ertiga, Swift, WagonR).</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Results Section (Dynamic) -->
+    <section id="resultsSection" class="results-section hidden">
+      <div class="panel results-panel">
+        <div class="results-header">
+          <h2><span class="icon">🔍</span> Verification Report</h2>
+          <div id="overallStatusBadge" class="status-badge supported">
+            SUPPORTED
+          </div>
+        </div>
+
+        <div class="summary-cards">
+          <!-- Answer Box -->
+          <div class="summary-card answer-card">
+            <h3>LLM Generated Answer</h3>
+            <p id="generatedAnswerText" class="answer-text">Loading generated response...</p>
+          </div>
+
+          <!-- Radial / Circular Grounding Score Indicator -->
+          <div class="summary-card score-card">
+            <h3>Grounding Score</h3>
+            <div class="radial-score-container">
+              <svg class="radial-svg" viewBox="0 0 120 120">
+                <circle class="radial-bg" cx="60" cy="60" r="50"></circle>
+                <circle id="radialProgress" class="radial-progress" cx="60" cy="60" r="50" stroke-dasharray="314.15"
+                  stroke-dashoffset="0"></circle>
+              </svg>
+              <div class="radial-center-text">
+                <span id="groundingScoreValue" class="score-number">100</span>
+                <span class="score-max">/100</span>
+              </div>
+            </div>
+
+            <!-- Sub-Metric Progress Bars -->
+            <div class="sub-metrics-list">
+              <div class="sub-metric">
+                <div class="sub-header">
+                  <span>Evidence Match</span>
+                  <span id="barEvVal">100%</span>
+                </div>
+                <div class="sub-bar">
+                  <div id="barEvFill" class="sub-fill" style="width: 100%;"></div>
+                </div>
+              </div>
+              <div class="sub-metric">
+                <div class="sub-header">
+                  <span>Context Match</span>
+                  <span id="barCtxVal">100%</span>
+                </div>
+                <div class="sub-bar">
+                  <div id="barCtxFill" class="sub-fill" style="width: 100%;"></div>
+                </div>
+              </div>
+              <div class="sub-metric">
+                <div class="sub-header">
+                  <span>Value Match</span>
+                  <span id="barValVal">100%</span>
+                </div>
+                <div class="sub-bar">
+                  <div id="barValFill" class="sub-fill" style="width: 100%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="score-description">Grounding Score indicates how strongly the claim is supported by the trusted
+              knowledge base. It is not a probability of truth.</p>
+          </div>
+        </div>
+
+        <!-- Claims Breakdown -->
+        <div class="claims-container">
+          <h3>Factual Atomic Claims Analysis & Provenance</h3>
+          <div id="claimsList" class="claims-list">
+            <!-- Atomic claims inserted dynamically via script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide-Over Source Evidence Drawer & Overlay -->
+    <div id="drawerOverlay" class="drawer-overlay hidden"></div>
+    <aside id="evidenceDrawer" class="evidence-drawer hidden">
+      <div class="drawer-header">
+        <h3><span class="icon">📄</span> SOURCE PDF EVIDENCE</h3>
+        <button id="closeDrawerBtn" class="close-drawer-btn">&times;</button>
+      </div>
+      <div class="drawer-content" id="drawerContent">
+        <!-- Dynamic source details populated by script.js -->
+      </div>
+    </aside>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+      <p>TrustGate AI &bull; Production LLM Factual Grounding & Hallucination Prevention Middleware</p>
+    </footer>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+
+</html>
