@@ -107,6 +107,37 @@ Build an enterprise middleware system that:
 - **Source Authority:** Extracted directly from official Maruti Suzuki PDF Manuals (`BREZZA_99011M66T10-74W.pdf`, `CELERIO_99011M81R09-74W.pdf`, `Dzire_99011M55U03-74W (1).pdf`, `EECO_99011M78L33-74W.pdf`, `ERTIGA_99011M75UD1-74E.pdf`, `SWIFT_99011M75T05-74W.pdf`, `WagonR_99011M69R14-74W.pdf`).
 
 ---
+## 📊 Ground-Truth Dataset & Verification Sources
+
+The factual verification engine grounds all LLM claims against authoritative owner manuals published by **Maruti Suzuki India Limited**.
+
+### 🏢 Target Organization
+- **Company:** Maruti Suzuki India Limited
+- **Domain:** Automotive Specifications, User Manuals & Technical Documentation
+- **Dataset File:** [`data/maruti_cars.csv`](data/maruti_cars.csv)
+
+---
+
+### 🚗 Vehicle Models & Manual Sources (7 Models)
+
+| Vehicle Model | Fuel Options | Source Manual PDF Document | Source Provenance |
+| :--- | :--- | :--- | :--- |
+| **Maruti Suzuki Brezza** | Petrol / CNG | `BREZZA_99011M66T10-74W.pdf` | Official Owner's Manual |
+| **Maruti Suzuki Celerio** | Petrol / CNG | `CELERIO_99011M81R09-74W.pdf` | Official Owner's Manual |
+| **Maruti Suzuki Dzire** | Petrol / CNG | `Dzire_99011M55U03-74W.pdf` | Official Owner's Manual |
+| **Maruti Suzuki Eeco** | Petrol / CNG | `EECO_99011M78L33-74W.pdf` | Official Owner's Manual |
+| **Maruti Suzuki Ertiga** | Petrol / CNG | `ERTIGA_99011M75UD1-74E.pdf` | Official Owner's Manual |
+| **Maruti Suzuki Swift** | Petrol | `SWIFT_99011M75T05-74W.pdf` | Official Owner's Manual |
+| **Maruti Suzuki WagonR** | Petrol / CNG | `WagonR_99011M69R14-74W.pdf` | Official Owner's Manual |
+
+---
+
+### ⚙️ Verified Attribute Categories
+- **Engine & Fuel Specs:** Fuel Type, Fuel Tank Capacity (L), Engine Displacement (cc), Recommended Octane Rating.
+- **Performance & Economy:** Fuel Economy / Mileage (`kmpl` / `km/kg`).
+- **Dimensions & Capacity:** Boot Space (Litres), Seating Capacity, Gross Vehicle Weight.
+- **Safety & Features:** Airbags, ABS/EBD, Sunroof, Warning Indicators.
+
 
 ## 🚀 Quick Start Guide
 
